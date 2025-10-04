@@ -40,6 +40,9 @@ export async function POST(request: Request) {
       path: "/",
       maxAge: 60 * 60 * 24, // 1 day
     });
-    return NextResponse.json({ message: "User signed in successfully!" });
+    return NextResponse.json({
+      message: "User signed in successfully!",
+      pubKey: user.publicKey,
+    });
   }
 }
